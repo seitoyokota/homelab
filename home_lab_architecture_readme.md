@@ -1,6 +1,6 @@
 # Personal Home Lab & Self-Hosted Infrastructure
 
-A multi-node, isolated home lab built to host personal cloud services, local AI models, password management, and real-time uptime monitoring. This project serves as a hands-on environment for learning Linux administration, Docker containerization, networking (subnets, DNS, powerline transit, VPN meshes), and system monitoring.
+A multi-device, isolated home lab built to host personal cloud services, local AI models, password management, and real-time uptime monitoring. This project serves as a hands-on environment for learning Linux administration, Docker containerization, networking (subnets, DNS, powerline transit, VPN meshes), and system monitoring.
 
 ---
 
@@ -23,8 +23,8 @@ Because the ISP modem and primary router are located in the living room, my lab 
 | Hardware Node | Role | OS / Platform | Key Services & Software |
 | :--- | :--- | :--- | :--- |
 | **Unraid Tower Server** | NAS & Media Storage | Unraid OS | Local storage array, Docker engine, **Immich** (self-hosted photo & video backup) |
-| **Lenovo ThinkCentre M710q Tiny** | Local AI Compute (15 GiB RAM, CPU-only) | Ubuntu Server | **Ollama** + **Open WebUI** via Docker Compose (local-only, powered on demand) |
-| **Raspberry Pi 3** | Security & Remote Gateway | Raspberry Pi OS | **Vaultwarden** (Docker password manager), **Tailscale Serve** |
+| **Lenovo ThinkCentre M710q Tiny** | Local AI Compute (15 GiB RAM, CPU-only) | Ubuntu Desktop | **Ollama** + **Open WebUI** via Docker Compose (local-only, powered on demand) |
+| **Raspberry Pi 3** | DNS Filtering & Remote Access Gateway | Raspberry Pi OS | **Vaultwarden** (Docker password manager), **Tailscale Serve**, **Pi-hole** |
 | **Raspberry Pi 5** | Monitoring Hub | Raspberry Pi OS | **Uptime Kuma v2** (Docker), Discord webhook alerts, Tailscale |
 | **TP-Link Archer AX20** | Isolated Network Router | TP-Link Firmware | Dedicated LAN subnet & personal Wi-Fi |
 | **TP-Link AV1000 + Netgear GS608 v3** | Physical Layer Transit & Switching | Plug-and-Play | Powerline Ethernet backhaul & gigabit switching |
@@ -41,7 +41,6 @@ Because the ISP modem and primary router are located in the living room, my lab 
 ### 2. Self-Hosted Photo Backup (Unraid + Immich)
 - Deployed **Immich** via Docker on the Unraid Tower server to replace cloud photo storage.
 - Configured custom storage templates (`{{y}}/{{y}}-{{MM}}-{{dd}}/{{filename}}`) and ran the storage template migration job to keep backed-up media cleanly organized on the array.
-- Set up iOS client sync with structured album management and built-in media filters.
 
 ### 3. Self-Hosted Password Manager (Raspberry Pi 3 + Vaultwarden)
 - Deployed **Vaultwarden** via Docker Compose, binding the container strictly to localhost (`127.0.0.1:<port>:80`) so it is never directly exposed on the local network or public internet.
@@ -51,14 +50,13 @@ Because the ISP modem and primary router are located in the living room, my lab 
 - Installed **Ollama** and **Open WebUI** via Docker Compose on Ubuntu.
 - Evaluated CPU-only inference performance on 15 GiB RAM across multiple models (`llama3.2:3b` and `qwen3:4b`).
 - Selected `llama3.2:3b` for responsive local inference (~5–10s response times) after tuning Open WebUI to disable heavy background tasks, built-in tools, and automatic prompt generation.
-- Scoped the machine to local Wi-Fi access only and left it on manual power-on to save energy when not needed for coursework.
+- Scoped the machine to local Wi-Fi access only and left it on manual power-on to save energy when not needed.
 
 ### 5. Uptime Monitoring & Alerting (Raspberry Pi 5 + Uptime Kuma)
 - Deployed **Uptime Kuma v2** via Docker Compose on the Raspberry Pi 5.
 - Configured monitors for:
   - Core web applications (**Unraid**, **Immich**, **Vaultwarden**)
   - Local network infrastructure (**Archer AX20 gateway**, **Raspberry Pi 3**)
-  - External connectivity (`1.1.1.1` ping check to distinguish ISP outages from local server issues)
   - On-demand compute (**Lenovo Open WebUI**, grouped separately with alerts muted)
 - Integrated a **Discord Webhook** to receive free, instant push notifications on mobile devices whenever a core service goes down.
 
@@ -78,7 +76,7 @@ Building and maintaining this lab involved solving real-world networking and sys
 
 3. **Optimizing Local LLM Latency on CPU-Only Hardware:**
    - *Problem:* Initial responses in Open WebUI were slow due to model thinking overhead and background agent tasks running on CPU.
-   - *Solution:* Disabled unnecessary built-in tools, function calling, and background auto-generation prompts in Open WebUI and standardized on a lightweight 3B parameter model (`llama3.2:3b`).
+   - *Solution:* Disabled unnecessary built-in tools, function calling, and background auto-generation prompts in Open WebUI and standardized on a lightweight 3B-parameter model (`llama3.2:3b`).
 
 ---
 
@@ -86,11 +84,4 @@ Building and maintaining this lab involved solving real-world networking and sys
 - **Networking:** Subnets, Double-NAT isolation, Gigabit switching, Powerline Ethernet, Split-DNS, WireGuard/Tailscale mesh VPNs.
 - **Systems & Containers:** Linux administration (Ubuntu, Raspberry Pi OS), Unraid storage management, Docker & Docker Compose.
 - **Security:** Localhost container binding, reverse proxying via Tailscale Serve, disabling public signups, zero-trust remote access.
-- **Observability:** Service health checks, heartbeat tuning, webhook-based alerting.
-
----
-
-## Future Roadmap
-- [ ] Add automated off-site encrypted backups for critical Vaultwarden and Immich data.
-- [ ] Set up an external heartbeat/push monitor to alert if the Raspberry Pi 5 monitoring hub itself goes offline.
-- [ ] Explore containerizing additional developer tools and self-hosted documentation services.
+- **Observability:** Service health checks, webhook-based alerting.
