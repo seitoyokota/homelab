@@ -1,15 +1,12 @@
 # Personal Home Lab & Self-Hosted Infrastructure
 
-A multi-node, isolated home lab built to host personal cloud services, local AI models, password management, and real-time uptime monitoring. This project serves as a hands-on environment for learning Linux administration, Docker containerization, networking (subnets, DNS, powerline transit, VPN meshes), and system monitoring alongside my Computer Science studies.
-
-> **Security Note:** All sensitive details—including internal/public IP addresses, hostnames, credentials, and webhook URLs—have been intentionally omitted or replaced with placeholders.
+A multi-node, isolated home lab built to host personal cloud services, local AI models, password management, and real-time uptime monitoring. This project serves as a hands-on environment for learning Linux administration, Docker containerization, networking (subnets, DNS, powerline transit, VPN meshes), and system monitoring.
 
 ---
 
 ## Network Architecture
 
-![Home Lab Network Architecture](./network-diagram.png)
-*(Tip: Upload your diagram image to your GitHub repo as `network-diagram.png` so it renders directly here.)*
+![Home Lab Network Architecture](./HomeLab.jpeg)
 
 Because the ISP modem and primary router are located in the living room, my lab is physically bridged to my bedroom over the home's electrical wiring and isolated on its own subnet:
 
