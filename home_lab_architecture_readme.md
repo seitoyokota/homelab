@@ -85,3 +85,16 @@ Building and maintaining this lab involved solving real-world networking and sys
 - **Systems & Containers:** Linux administration (Ubuntu, Raspberry Pi OS), Unraid storage management, Docker & Docker Compose.
 - **Security:** Localhost container binding, reverse proxying via Tailscale Serve, disabling public signups, zero-trust remote access.
 - **Observability:** Service health checks, webhook-based alerting.
+
+---
+
+## References & Resources
+
+- [Docker Engine on Raspberry Pi OS](https://docs.docker.com/engine/install/raspberry-pi-os/)
+- [Tailscale Quickstart](https://tailscale.com/docs/how-to/quickstart)
+- [Raspberry Pi Pi-hole Tutorial](https://www.raspberrypi.com/tutorials/running-pi-hole-on-a-raspberry-pi/)
+- [Vaultwarden with Docker (Pi My Life Up)](https://pimylifeup.com/vaultwarden-docker/)
+- [Immich on Unraid Docs](https://docs.immich.app/install/unraid/)
+- [Uptime Kuma Docker Install](https://uptimekuma.co/install-uptime-kuma-docker/)
+- [Open WebUI + Ollama Docker Compose (Contabo)](https://contabo.com/blog/how-to-self-host-open-webui-with-ollama-using-docker-compose/)
+- [Unraid Sleep & Wake Manager](https://ca.unraid.net/apps/sleep-wake-manager-1eh6tec043yqgg?q=kept&view=sidebar)
